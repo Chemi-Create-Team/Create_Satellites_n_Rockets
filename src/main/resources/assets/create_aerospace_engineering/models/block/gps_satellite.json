@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "create_aerospace_engineering:block/me_metal"
+  }
+}

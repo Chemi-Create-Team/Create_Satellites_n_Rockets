@@ -4,8 +4,8 @@ import net.createaerospace.CreateAerospace;
 import net.neoforged.fml.ModList;
 
 /**
- * Create: Frontier Science is optional. This class never names a CFS type; {@link CfsComputerApp}, the only class that does, is
- * touched only after CFS and its app API are known to be there.
+ * Create: Frontier Science is optional. This class never names a CFS type; the classes of this package that do are touched only
+ * after CFS and the API they use are known to be there.
  */
 public final class CfsCompat {
     public static final String CFS = "create_frontier_science";
@@ -20,6 +20,17 @@ public final class CfsCompat {
             CfsComputerApp.register();
         } catch (ClassNotFoundException | LinkageError e) {
             CreateAerospace.LOGGER.warn("Create: Frontier Science has no Control Computer canvas API, the satellite app is not added", e);
+        }
+        if (net.createaerospace.probe.ProbeTargets.present()) {
+            try {
+                // the radio API and the antenna position (app API 5) came with the probes' move to CAE
+                Class.forName("net.createfrontier.api.radio.RadioApi", false, CfsCompat.class.getClassLoader());
+                DeepSpaceProbes.register();
+                ProbeComputerApp.register();
+                net.createaerospace.probe.PlanetaryProbes.register();
+            } catch (ClassNotFoundException | LinkageError e) {
+                CreateAerospace.LOGGER.warn("Create: Frontier Science has no radio API, planetary probes are not available", e);
+            }
         }
     }
 

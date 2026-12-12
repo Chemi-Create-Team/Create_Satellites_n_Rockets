@@ -49,11 +49,17 @@ Minecraft **1.21.1**, NeoForge, Java **21**. The required and optional mods are 
   out). From the console map the satellite's owner can photograph 4,096 × 4,096 blocks of real terrain around the console (the game rule
   `caeSatellitePhotos` turns photos off). The dish moved here from
   Frontier Science and keeps its old registry ID. [Relay and photos](docs/satellite-relay.md)
+- **GPS, ME relay satellites and planetary probes**. A 3 × 3 Satellite Assembly Table driven at 16 RPM or more fits the parts
+  of a GPS Satellite one by one with its four arms; four GPS satellites above the horizon give a GPS Receiver used on a Large
+  Satellite Dish its block coordinates. With AE2 there is also an ME Relay Satellite. With Create: Frontier Science 0.23.4+ and
+  Create: Cosmonautics, a Planetary Probe flies to another world and sends surface images to Frontier Science's ultra-large dish.
+  These came from Frontier Science in 0.1.23 and keep working in old worlds. [Spacecraft](docs/spacecraft.md)
 - **The night sky**. Every satellite above your horizon is a moving dot, seen from where you stand; a geostationary one stays in
   one place. [The sky](docs/orbit.md#夜空)
-- **Control Computer**. With [Create: Frontier Science](https://github.com/Chemi-Create-Team/Create-Frontier-Science) 0.3.32 or
-  newer, the console's controls and map are also the **Satellites** app of its display boards. Optional. With CFS 0.3.38 or newer
-  a click on a dot of the map selects that satellite, and each display keeps its tab, turn and selection through restarts.
+- **Control Computer**. With [Create: Frontier Science](https://github.com/Chemi-Create-Team/Create-Frontier-Science) 0.23.4 or
+  newer, the console's controls and map are also the **Satellites** app of its display boards, talking through a linked dish.
+  Optional. A click on a dot of the map selects that satellite, and each display keeps its tab, turn and selection through restarts.
+  With Cosmonautics there is also the **Planetary Probes** app.
   [Control Computer](docs/control-computer.md)
 - **API for other mods**. Other mods register their own items as satellite payloads or as rockets, and read the satellites'
   positions and data to build a GPS or a relay. Both sides stay optional. [API](docs/api.md)

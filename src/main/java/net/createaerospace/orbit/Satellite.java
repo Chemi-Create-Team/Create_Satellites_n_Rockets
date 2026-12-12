@@ -154,8 +154,15 @@ public record Satellite(UUID id, String name, UUID owner, String ownerName, int 
         return new Satellite(t.getUUID("id"), t.getString("name"), t.getUUID("owner"), t.getString("ownerName"),
                 Math.max(0, Math.min(OrbitMath.ALT_KM.length - 1, t.getInt("tier"))),
                 Math.max(0, Math.min(OrbitMath.INCLINATION_DEG.length - 1, t.getInt("incl"))),
-                t.getDouble("raan"), t.getDouble("phase0"), t.getLong("epoch"), Math.floorMod(t.getInt("mode"), MODES), t.getString("payload"),
+                t.getDouble("raan"), t.getDouble("phase0"), t.getLong("epoch"), Math.floorMod(t.getInt("mode"), MODES), migratedPayload(t.getString("payload")),
                 t.getBoolean("abandoned"), t.contains("reentry") ? t.getLong("reentry") : NO_REENTRY, t.getInt("targetX"), t.getInt("targetZ"));
+    }
+
+    /** Satellites launched while the GPS and ME relay satellites belonged to Create: Frontier Science keep flying as CAE ones. */
+    static String migratedPayload(String payload) {
+        return payload.startsWith(net.createaerospace.Spacecraft.CFS + ":")
+                && (payload.endsWith(":gps_satellite") || payload.endsWith(":me_relay_satellite"))
+                ? net.createaerospace.CreateAerospace.MOD_ID + payload.substring(payload.indexOf(':')) : payload;
     }
 
     public void write(FriendlyByteBuf b) {

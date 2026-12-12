@@ -50,10 +50,16 @@ configurations {
 }
 
 dependencies {
-    // Create: Frontier Science Control Computer app API v3, 0.3.38 (sha256 e084d0a1...3991). CFS itself is an optional runtime mod;
-    // the v3 calls (canvas size, saved state) are only made when the running CFS reports API_VERSION 3 or more (CfsComputerApp.V3).
-    compileOnly(files("libs/create-frontier-science-api-0.3.42.jar"))
+    // Create: Frontier Science API, 0.23.4 (sha256 daf7c210...2005): Control Computer apps v5, cleanroom v1, radio v1.
+    // CFS itself is an optional runtime mod. Only classes in net.createaerospace.compat.cfs touch it, after a ModList check.
+    compileOnly(files("libs/create-frontier-science-api-0.23.4.jar"))
     createDistribution("maven.modrinth:create:${create_version_id}") { transitive = false }
+    // Optional: the satellite assembly category in JEI. Only net.createaerospace.compat.jei refers to it, and JEI loads that itself.
+    compileOnly("mezz.jei:jei-1.21.1-common-api:19.27.0.343")
+    compileOnly("mezz.jei:jei-1.21.1-neoforge-api:19.27.0.343")
+    if (providers.gradleProperty("withJei").isPresent()) {
+        runtimeOnly("mezz.jei:jei-1.21.1-neoforge:19.27.0.343")
+    }
     // Optional testing with real storage buses. The dish itself exposes the NeoForge item capability.
     if (providers.gradleProperty("withAE2").isPresent()) {
         runtimeOnly("maven.modrinth:ae2:DxZ2waV0") { transitive = false }

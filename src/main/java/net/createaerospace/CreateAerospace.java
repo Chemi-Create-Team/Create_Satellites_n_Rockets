@@ -128,6 +128,7 @@ public class CreateAerospace {
                 .displayItems((p, out) -> {
                     ITEMS.getEntries().forEach(i -> out.accept((Item) i.get()));
                     out.accept(dishItem.get());
+                    Spacecraft.creativeItems(out::accept);
                 })
                 .build());
     }
@@ -136,6 +137,7 @@ public class CreateAerospace {
         RELOCATED_BLOCKS.register(bus);
         RELOCATED_ITEMS.register(bus);
         RELOCATED_ENTITIES.register(bus);
+        Spacecraft.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);
@@ -159,6 +161,7 @@ public class CreateAerospace {
             net.createaerospace.rocket.Falcon9.register(FALCON_9.get());
             net.createaerospace.api.AerospaceApi.registerPayload(COMMUNICATION_PAYLOAD, COMMUNICATION_SATELLITE.get(),
                     () -> Component.translatable("item." + MOD_ID + ".communication_satellite"));
+            Spacecraft.registerPayloads();
             DisplaySource.BY_BLOCK.add(GROUND_CONSOLE.get(), SATELLITE_SOURCE.get());
             net.createaerospace.compat.cfs.CfsCompat.register();
         }));

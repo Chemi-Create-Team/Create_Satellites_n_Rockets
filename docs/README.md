@@ -37,6 +37,17 @@ CAEの機能ごとの現行仕様です。以下の文書で、現在の操作�
 | Frontier Scienceから移した大型アンテナの扱い | [移設](satellite-relay.md#移設) |
 | マップから撮る衛星写真 | [衛星写真](satellite-relay.md#衛星写真) |
 
+## GPS衛星・ME中継衛星・惑星探査機
+
+| 知りたいこと | 文書 |
+| --- | --- |
+| 衛星組立台の作り方・動力・取り付け順 | [衛星組立台](spacecraft.md#衛星組立台satellite_assembly_table) |
+| 地上でのパネルの展開と実機寸法 | [地上でパネルを展開する](spacecraft.md#地上でパネルを展開する) |
+| GPS受信機と測位の条件 | [GPS](spacecraft.md#gps) |
+| ME中継衛星（AE2） | [ME中継衛星](spacecraft.md#me中継衛星) |
+| 惑星探査機の目的地・通信・画像と報告書（CFS・Cosmonautics） | [惑星探査機](spacecraft.md#惑星探査機) |
+| Frontier Scienceから移したID・保存データの引き継ぎ | [CFSから引き継いだもの](spacecraft.md#cfsから引き継いだもの) |
+
 ## 連携と開発
 
 | 知りたいこと | 文書 |

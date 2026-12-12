@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_frontier_science"
+    }
+  ],
+  "type": "create_aerospace_engineering:satellite_assembly",
+  "ingredients": [
+    {
+      "item": "create_aerospace_engineering:satellite"
+    },
+    {
+      "item": "create_frontier_science:microprocessor"
+    },
+    {
+      "item": "ae2:wireless_receiver"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "ae2:wireless_receiver"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_aerospace_engineering:me_relay_satellite",
+      "count": 1
+    }
+  ]
+}

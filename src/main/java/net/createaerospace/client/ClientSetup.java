@@ -15,12 +15,15 @@ public final class ClientSetup {
             e.registerEntityRenderer(CreateAerospace.ROCKET.get(), RocketRenderer::new);
             e.registerBlockEntityRenderer(CreateAerospace.GROUND_CONSOLE_BE.get(), GroundConsoleRenderer::new);
             e.registerBlockEntityRenderer(CreateAerospace.DISH_BE.get(), OrbitalDishRenderer::new);
+            e.registerBlockEntityRenderer(net.createaerospace.Spacecraft.SATELLITE_ASSEMBLY_ENTITY.get(), SatelliteAssemblyRenderer::new);
+            e.registerBlockEntityRenderer(net.createaerospace.Spacecraft.SATELLITE_ENTITY.get(), SatelliteRenderer::new);
         });
         bus.addListener(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent.class, e -> e.enqueueWork(() -> {
             net.createaerospace.compat.cfs.CfsCompat.registerClient();
             H3Renderer.registerAll();
             Falcon9Renderer.register();
             OrbitalDishVisual.register();
+            net.createmod.ponder.foundation.PonderIndex.addPlugin(new net.createaerospace.ponder.SpacecraftPonder());
         }));
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent.class, ClientSetup::tooltip);
         NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.class, e -> {

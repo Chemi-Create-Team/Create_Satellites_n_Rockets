@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "APA",
+    "CBC",
+    "ASA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:mechanical_arm"
+    },
+    "P": {
+      "item": "create:depot"
+    },
+    "C": {
+      "item": "create:iron_sheet"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "create_aerospace_engineering:satellite_assembly_table",
+    "count": 1
+  }
+}

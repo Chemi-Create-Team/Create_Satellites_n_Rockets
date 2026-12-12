@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create_frontier_science"
+      }
+    }
+  ],
+  "type": "create_aerospace_engineering:satellite_assembly",
+  "ingredients": [
+    {
+      "item": "create_aerospace_engineering:satellite"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_aerospace_engineering:gps_satellite",
+      "count": 1
+    }
+  ]
+}

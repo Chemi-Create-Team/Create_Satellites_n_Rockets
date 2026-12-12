@@ -4,6 +4,10 @@
     "create_aerospace_engineering:launch_pad",
     "create_aerospace_engineering:ground_console",
     "create_frontier_science:me_parabolic_antenna",
-    "create_aerospace_engineering:service_gantry"
+    "create_aerospace_engineering:service_gantry",
+    "create_aerospace_engineering:satellite_assembly_table",
+    "create_aerospace_engineering:gps_satellite",
+    "create_aerospace_engineering:me_relay_satellite",
+    "create_aerospace_engineering:aerospace_member"
   ]
 }

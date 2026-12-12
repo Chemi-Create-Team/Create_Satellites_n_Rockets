@@ -30,7 +30,8 @@ public final class RelayStorage extends SavedData {
     }
 
     public static boolean isRelay(String payload) {
-        return CreateAerospace.COMMUNICATION_PAYLOAD.toString().equals(payload) || LEGACY_PAYLOAD.equals(payload);
+        return CreateAerospace.COMMUNICATION_PAYLOAD.toString().equals(payload) || LEGACY_PAYLOAD.equals(payload)
+                || net.createaerospace.Spacecraft.RELAY_PAYLOAD.toString().equals(payload);
     }
 
     public static boolean retired(Satellite satellite) {
