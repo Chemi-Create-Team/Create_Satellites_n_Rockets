@@ -158,10 +158,10 @@ public record Satellite(UUID id, String name, UUID owner, String ownerName, int 
                 t.getBoolean("abandoned"), t.contains("reentry") ? t.getLong("reentry") : NO_REENTRY, t.getInt("targetX"), t.getInt("targetZ"));
     }
 
-    /** Satellites launched while the GPS and ME relay satellites belonged to Create: Frontier Science keep flying as CAE ones. */
+    /** Satellites (and probes left in orbit) launched while the GPS and ME relay satellites and planetary probes belonged to Create: Frontier Science keep flying as CAE ones. */
     static String migratedPayload(String payload) {
         return payload.startsWith(net.createaerospace.Spacecraft.CFS + ":")
-                && (payload.endsWith(":gps_satellite") || payload.endsWith(":me_relay_satellite"))
+                && (payload.endsWith(":gps_satellite") || payload.endsWith(":me_relay_satellite") || payload.endsWith(":planetary_probe"))
                 ? net.createaerospace.CreateAerospace.MOD_ID + payload.substring(payload.indexOf(':')) : payload;
     }
 
