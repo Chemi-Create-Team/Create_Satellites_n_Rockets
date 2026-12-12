@@ -60,6 +60,10 @@ public final class SpacecraftGameTests {
             Satellite.BEACON, CFS + ":gps_satellite");
         h.assertTrue(Satellite.load(legacy.save()).payload().equals(Spacecraft.GPS_PAYLOAD.toString()),
             "A GPS satellite launched with Create: Frontier Science keeps working after the move");
+        var probe = new Satellite(UUID.randomUUID(), "legacy probe", UUID.randomUUID(), "Operator", Satellite.GEOSTATIONARY_TIER, 0, 0, 0, 0,
+            Satellite.BEACON, CFS + ":planetary_probe");
+        h.assertTrue(Satellite.load(probe.save()).payload().equals(Spacecraft.PROBE_PAYLOAD.toString()),
+            "A planetary probe left in orbit by Create: Frontier Science keeps its payload after the move");
         h.succeed();
     }
 
