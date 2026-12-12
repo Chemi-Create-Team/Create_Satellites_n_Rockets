@@ -6,6 +6,9 @@
 
 Minecraft **1.21.1**、NeoForge、Java **21**。導入に必要なMODと任意連携は[配布案内](dist/README.md)にあります。
 
+- **必須**：Minecraft 1.21.1、NeoForge 21.1.228以上、Create 6.0.10以上。
+- **任意**：Create: Refinery 'n' Reactors 0.1.0以上（ロケット燃料）、Create: Frontier Science 0.23.4以上（クリーンルーム・アンテナの給電・CFS部品のレシピ・共通制御コンピュータの「人工衛星」アプリ。これより古いCFSとは一緒に起動できません）、Create: CosmonauticsとCFS（惑星探査機）、Applied Energistics 2 19系（ME中継衛星・MEストレージバス）、JEI 19系（衛星組立のレシピ表示）。どれも無くてもCAEは単体で起動します。
+
 | 目的 | 入口 |
 | --- | --- |
 | 使い方・数値・製法 | [仕様の案内](docs/README.md) |

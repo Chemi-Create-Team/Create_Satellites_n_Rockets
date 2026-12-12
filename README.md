@@ -8,6 +8,9 @@ a ground control console, and watch them cross the night sky. Everything happens
 Minecraft **1.21.1**, NeoForge, Java **21**. The required and optional mods are listed in the
 [installation guide](dist/README.md) (Japanese).
 
+- **Required:** Minecraft 1.21.1, NeoForge 21.1.228+, Create 6.0.10+.
+- **Optional:** Create: Refinery 'n' Reactors 0.1.0+ (rocket fuels), Create: Frontier Science 0.23.4+ (cleanroom, antenna power, CFS part recipes, the Satellites app of the control computer; older CFS cannot run alongside), Create: Cosmonautics with CFS (planetary probes), Applied Energistics 2 19.x (ME relay satellite, ME storage bus access), JEI 19.x (assembly recipes). Aerospace Engineering runs on its own without any of them.
+
 | To | Go to |
 | --- | --- |
 | Learn how it works: numbers, recipes, controls | [Specifications](docs/README.md) (Japanese) |
