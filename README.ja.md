@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-white.png">
+    <img src="docs/images/logo.png" alt="Create: Aerospace Engineering" width="420">
+  </picture>
+</p>
+
 # Create: Aerospace Engineering
 
 [English](README.md) | **日本語**

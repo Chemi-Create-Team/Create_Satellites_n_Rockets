@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.List;
 import java.util.UUID;
 import net.createaerospace.block.ConsoleSelect;
+import net.createaerospace.CreateAerospace;
 import net.createaerospace.block.GroundConsoleBlockEntity;
 import net.createaerospace.client.globe.CubeEarth;
 import net.createaerospace.orbit.OrbitMath;
@@ -18,6 +19,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
@@ -29,6 +31,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public class SatelliteMapScreen extends Screen {
     private static final int BACKDROP = 0xFF04070D, PANEL = 0xFF08101E, BLUE = 0xFF2F6FD0, BLUE_DARK = 0xFF0C2F66;
     private static final int AMBER = 0xFFFFB020, GREEN = 0xFF55FF77, YELLOW = 0xFFFFE060, DIM = 0xFF7F93AA;
+    /** The Aerospace Engineering mark with its "AE", a 136 x 40 texture drawn at a quarter of that size. */
+    private static final ResourceLocation LOGO = CreateAerospace.id("textures/gui/logo.png");
+    private static final int LOGO_W = 34, LOGO_H = 10;
     private static final int MARGIN = 6, BAR = 14, LEFT = 86, RIGHT = 100, GAP = 4, ROW = 20;
     private final BlockPos console;
     /** The point of the Earth in the middle, in degrees. Starts over the console. */
@@ -99,6 +104,12 @@ public class SatelliteMapScreen extends Screen {
             right -= 12;
         }
         g.drawString(font, count, right - font.width(count), MARGIN + 3, AMBER, false);
+        // the logo sits in the middle of the title bar when the title and the counters leave it room
+        int logoMin = MARGIN + 5 + font.width(title) + 8, logoMax = right - font.width(count) - 8 - LOGO_W;
+        if (logoMax >= logoMin) {
+            g.blit(LOGO, Math.max(logoMin, Math.min(logoMax, (width - LOGO_W) / 2)), MARGIN + (BAR - LOGO_H) / 2, LOGO_W, LOGO_H,
+                    0, 0, 136, 40, 136, 40);
+        }
 
         frame(g, x0 - 3, y0 - 3, size + 6, size + 6);
         g.fill(x0, y0, x0 + size, y0 + size, 0xFF03060C);
