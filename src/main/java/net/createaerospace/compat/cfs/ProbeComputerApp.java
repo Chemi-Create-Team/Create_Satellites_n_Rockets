@@ -27,6 +27,14 @@ final class ProbeComputerApp implements ComputerApps.Application {
         ComputerApps.register(CreateAerospace.id("planetary_probes"), new ProbeComputerApp());
     }
 
+    /**
+     * CFS 1.0.3 (computer API 7) and later: the app also runs on a microcomputer. Not marked {@code @Override} so that CAE still builds
+     * against the older API JAR; older CFS versions never call it.
+     */
+    public boolean standalone() {
+        return true;
+    }
+
     @Override
     public Component title() {
         return label("title");

@@ -99,6 +99,14 @@ final class CfsComputerApp implements ComputerCanvas.Application {
         ComputerApps.register(CreateAerospace.id("ground_control"), new CfsComputerApp());
     }
 
+    /**
+     * CFS 1.0.3 (computer API 7) and later: the app also runs on a microcomputer. Not marked {@code @Override} so that CAE still builds
+     * against the older API JAR; older CFS versions never call it.
+     */
+    public boolean standalone() {
+        return true;
+    }
+
     @Override
     public Component title() {
         return Component.translatable(K + "title");
