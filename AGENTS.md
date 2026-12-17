@@ -8,7 +8,7 @@ CAE（旧名 Create: Satellites 'n' Rockets）は、ロケットを発射台か�
 | --- | --- |
 | 現行仕様 | 機能別の詳しい仕様は [docs/README.md](docs/README.md) から各ページ。概要は [README.md](README.md)（英語）と [README.ja.md](README.ja.md)（日本語。内容を一致させる） |
 | 変更履歴 | [CHANGELOG.md](CHANGELOG.md)。1つの版につき1項目 |
-| 導入・任意連携 | [dist/README.md](dist/README.md)（配布案内）。版・配布JAR・必須環境・任意連携の対応版・API JARの一覧。版を上げたら配布JARを `dist/` に置いて `SHA256SUMS` に追記し、題名・ダウンロードリンク・表を直す（最新JARをここから落とせるようにする） |
+| 導入・任意連携 | [dist/README.md](dist/README.md)（配布案内）。版・配布JAR・必須環境・任意連携の対応版・API JARの一覧。版を上げたら配布JARを `dist/` に置き、旧版のJARを消して（distのJARは最新版のみ。API JARも最新の1つ）`SHA256SUMS` を残したJARの行だけにし、題名・ダウンロードリンク・表を直す（最新JARをここから落とせるようにする） |
 | ID・版 | `gradle.properties` と `CreateAerospace.MOD_ID`。mod ID `create_aerospace_engineering`、Java `net.createaerospace` |
 | 表示名 | `mod_name`（`gradle.properties`）と `itemGroup.create_aerospace_engineering`（`lang/*.json`）、READMEの題名。現行は「Create: Aerospace Engineering」 |
 | 依存 | NeoForge 21.1.228+（Minecraft 1.21.1）、Create 6.0.10+。RnR・CFS（0.23.4+）・AE2・JEI・Cosmonauticsは任意。版の基準は `gradle.properties` |

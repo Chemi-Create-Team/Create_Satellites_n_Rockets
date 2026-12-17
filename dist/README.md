@@ -31,17 +31,17 @@
 
 ## 開発用API JAR
 
-APIを変えた版だけJARを置いています。`API_VERSION` は機能を足すたびに上がり、古い呼び出しはそのまま使えます。比べるときは `>=` を使ってください。
+最新のAPI JARだけを置いています（下の表の最上段）。古い版のJARはGitの履歴から取り出せます。`API_VERSION` は機能を足すたびに上がり、古い呼び出しはそのまま使えます。比べるときは `>=` を使ってください。
 
 | JAR | `API_VERSION` | 内容 |
 | --- | --- | --- |
 | [0.1.21](create-aerospace-engineering-api-0.1.21.jar) | 7 | `Payload.escape`（別の天体へ向かうペイロード） |
-| [0.1.17](create-aerospace-engineering-api-0.1.17.jar) | 6 | 再使用ロケット（`Recovery`）、帰還の描画 |
-| [0.1.15](create-aerospace-engineering-api-0.1.15.jar) | 5 | 0.1.11と同じAPI。登録のロックを1つにまとめ、`visibleFrom` を速くした |
-| [0.1.11](create-aerospace-engineering-api-0.1.11.jar) | 5 | 打ち上げの失敗、`Hooks.failed`、`state` |
-| [0.1.10](create-aerospace-engineering-api-0.1.10.jar) | 4 | ロケットの大きさ 幅16・高さ100まで |
-| [0.1.8](create-aerospace-engineering-api-0.1.8.jar) | 3 | ロケットの大きさ 幅10・高さ60まで |
-| [0.1.7](create-aerospace-engineering-api-0.1.7.jar) | 2 | 重さとロケットAPI |
+| 0.1.17 | 6 | 再使用ロケット（`Recovery`）、帰還の描画 |
+| 0.1.15 | 5 | 0.1.11と同じAPI。登録のロックを1つにまとめ、`visibleFrom` を速くした |
+| 0.1.11 | 5 | 打ち上げの失敗、`Hooks.failed`、`state` |
+| 0.1.10 | 4 | ロケットの大きさ 幅16・高さ100まで |
+| 0.1.8 | 3 | ロケットの大きさ 幅10・高さ60まで |
+| 0.1.7 | 2 | 重さとロケットAPI |
 | 0.1.6（コミット `cf07d78` の `dist/`） | 1 | ペイロードAPI |
 
 ## 既存ワールドの更新
@@ -53,4 +53,4 @@ APIを変えた版だけJARを置いています。`API_VERSION` は機能を足
 - 軌道上の衛星はそのまま残ります。0.1.14からは、傾斜角を変えたときに真下の地点を保ちます。[軌道と座標](../docs/orbit.md#軌道の段階)
 - 0.1.6以前に立てたロケットは標準ロケットとして扱い、積んでいた1個をそのまま運びます。[ロケット（エンティティ）](../docs/launch.md#ロケットエンティティ-rocket)
 
-以前の配布JARは [0.1.22](create-aerospace-engineering-0.1.22.jar)・[0.1.14](create-aerospace-engineering-0.1.14.jar)・[0.1.13](create-aerospace-engineering-0.1.13.jar)・[0.1.12](create-aerospace-engineering-0.1.12.jar) です。
+このフォルダーには最新版のJARだけを置きます。旧版が必要な場合はGitの履歴から取り出してください。
