@@ -1,8 +1,11 @@
 package net.createaerospace.relay;
 
 import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.world.phys.AABB;
 import java.util.UUID;
 import net.createaerospace.CreateAerospace;
+import net.createaerospace.collision.WideCollision;
 import net.createaerospace.orbit.Satellite;
 import net.createaerospace.orbit.SatelliteData;
 import net.minecraft.core.BlockPos;
@@ -20,7 +23,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-public final class OrbitalDishEntity extends BlockEntity {
+public final class OrbitalDishEntity extends BlockEntity implements WideCollision.Collider {
     private static final String KEY = "relay.create_aerospace_engineering.";
     private static final ItemStackHandler EMPTY = new ItemStackHandler(RelayStorage.SLOTS);
     private UUID owner;
@@ -36,6 +39,46 @@ public final class OrbitalDishEntity extends BlockEntity {
     void setOwner(UUID owner) {
         this.owner = owner;
         setChanged();
+    }
+
+    private List<AABB> boxes;
+    private long boxKey;
+
+    private void rebuild() {
+        long key = worldPosition.asLong() * 31 + Math.round(bearing * 4) * 7919L + Math.round(elevation * 4);
+        if (boxes == null || key != boxKey) {
+            boxKey = key;
+            boxes = DishGeometry.boxes(worldPosition, bearing, elevation);
+        }
+    }
+
+    @Override
+    public List<AABB> boxes() {
+        rebuild();
+        return boxes;
+    }
+
+    @Override
+    public AABB wideBounds() {
+        return DishGeometry.bounds(worldPosition);
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        WideCollision.add(level, this);
+    }
+
+    @Override
+    public void setRemoved() {
+        WideCollision.remove(level, this);
+        super.setRemoved();
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        WideCollision.remove(level, this);
+        super.onChunkUnloaded();
     }
 
     public float bearing() {
@@ -90,6 +133,7 @@ public final class OrbitalDishEntity extends BlockEntity {
     }
 
     void tick() {
+        WideCollision.add(level, this);
         if (level instanceof ServerLevel world && (world.getGameTime() + worldPosition.asLong()) % 20 == 0) refresh(world);
     }
 

@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.createaerospace.CreateAerospace;
+import net.createaerospace.relay.DishGeometry;
 import net.createaerospace.relay.OrbitalDishEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -27,15 +28,15 @@ public final class OrbitalDishRenderer implements BlockEntityRenderer<OrbitalDis
     private static final int RIM = 0x8f9ca8;
     private static final int AMBER = 0xc18a55;
     private static final int SECTORS = 48;
-    private static final double RADIUS = 7.5;
-    private static final double DEPTH = 2.5;
+    private static final double RADIUS = DishGeometry.RADIUS;
+    private static final double DEPTH = DishGeometry.DEPTH;
     private static final Vec3 FEED = new Vec3(0, 0, -7.04);
 
     static final List<Quad> TOWER = tower();
     static final List<Quad> GIMBAL = gimbal();
     static final List<Quad> REFLECTOR = reflector();
     /** Where the gimbal turns, above the block's bottom centre. */
-    static final float PIVOT = 8.75f;
+    static final float PIVOT = DishGeometry.PIVOT;
 
     public OrbitalDishRenderer(BlockEntityRendererProvider.Context ignored) { }
 

@@ -138,6 +138,28 @@ public final class RelayGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "test_empty", batch = "cae_relay")
+    public static void dishReflectorCollides(GameTestHelper h) {
+        var level = h.getLevel();
+        var placed = new BlockPos(8, 1, 8);
+        h.setBlock(placed, CreateAerospace.DISH.get().defaultBlockState());
+        var dish = (OrbitalDishEntity) h.getBlockEntity(placed);
+        net.createaerospace.collision.WideCollision.add(level, dish);
+        var box = dish.boxes();
+        var base = h.absolutePos(placed);
+        // Aim a point on the reflector rim, more than 2 blocks from the block, and walk a small box into it.
+        var target = box.stream().filter(b -> b.getCenter().distanceTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(base)) > 5
+            && b.minY > base.getY() + 3).findFirst().orElseThrow().getCenter();
+        var small = net.minecraft.world.phys.AABB.ofSize(target.add(0, 0, 0), .2, .2, .2).move(-3, 0, 0);
+        var move = new net.minecraft.world.phys.Vec3(6, 0, 0);
+        var hit = net.minecraft.world.entity.Entity.collideBoundingBox(null, move, small, level, java.util.List.of());
+        h.assertTrue(hit.x < move.x - .1, "The reflector stops a box moving into it, moved " + hit.x);
+        var far = net.minecraft.world.phys.AABB.ofSize(net.minecraft.world.phys.Vec3.atBottomCenterOf(base).add(0, 30, 0), .2, .2, .2);
+        var free = net.minecraft.world.entity.Entity.collideBoundingBox(null, move, far, level, java.util.List.of());
+        h.assertTrue(free.x == move.x, "Empty air far from the dish does not stop a box");
+        h.succeed();
+    }
+
     private static OrbitalDishEntity station(ServerLevel level, BlockPos pos, UUID target) {
         var dish = new OrbitalDishEntity(pos, CreateAerospace.DISH.get().defaultBlockState());
         dish.setLevel(level);

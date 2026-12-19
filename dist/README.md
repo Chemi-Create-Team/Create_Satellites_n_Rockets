@@ -1,6 +1,6 @@
-# Create: Aerospace Engineering 0.1.25
+# Create: Aerospace Engineering 0.1.26
 
-**[最新の配布JAR（0.1.25）をダウンロード](create-aerospace-engineering-0.1.25.jar)** · [開発用API JAR](create-aerospace-engineering-api-0.1.21.jar) · [SHA-256](SHA256SUMS) · [変更履歴](../CHANGELOG.md) · [現行仕様](../docs/README.md)
+**[最新の配布JAR（0.1.26）をダウンロード](create-aerospace-engineering-0.1.26.jar)** · [開発用API JAR](create-aerospace-engineering-api-0.1.21.jar) · [SHA-256](SHA256SUMS) · [変更履歴](../CHANGELOG.md) · [現行仕様](../docs/README.md)
 
 クライアントとサーバーの両方を同じ版に更新し、旧CAE JARをmodsから取り除いてください。開発用API JARは、外部MODが `compileOnly` で使うものです。
 

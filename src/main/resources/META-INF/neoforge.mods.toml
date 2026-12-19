@@ -10,6 +10,9 @@ authors = "${mod_authors}"
 description = '''${mod_description}'''
 logoFile = "logo.png"
 
+[[mixins]]
+config = "create_aerospace_engineering.mixins.json"
+
 [[dependencies."${mod_id}"]]
 modId = "neoforge"
 type = "required"

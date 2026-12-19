@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.createaerospace.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EntityWideCollisionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
