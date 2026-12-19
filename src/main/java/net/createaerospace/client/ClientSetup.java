@@ -18,6 +18,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(net.createaerospace.Spacecraft.SATELLITE_ASSEMBLY_ENTITY.get(), SatelliteAssemblyRenderer::new);
             e.registerBlockEntityRenderer(net.createaerospace.Spacecraft.SATELLITE_ENTITY.get(), SatelliteRenderer::new);
         });
+        bus.addListener(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent.class, OrbitalDishRenderer::registerItem);
         bus.addListener(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent.class, e -> e.enqueueWork(() -> {
             net.createaerospace.compat.cfs.CfsCompat.registerClient();
             H3Renderer.registerAll();

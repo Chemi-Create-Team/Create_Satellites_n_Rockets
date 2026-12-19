@@ -25,7 +25,15 @@ public final class WideCollision {
         AABB wideBounds();
 
         List<AABB> boxes();
+
+        /** The block a click on these boxes acts on (the dish's pedestal), or null when they only block movement. */
+        default net.minecraft.core.BlockPos owner() {
+            return null;
+        }
     }
+
+    /** A look ray meeting a collider that has an {@link Collider#owner()}: the nearest such hit. */
+    public record Pick(net.minecraft.core.BlockPos owner, net.minecraft.world.phys.BlockHitResult hit) { }
 
     private static final Map<Level, Set<Collider>> COLLIDERS = Collections.synchronizedMap(new WeakHashMap<>());
 
@@ -55,5 +63,24 @@ public final class WideCollision {
             }
         }
         return result == null ? List.of() : result;
+    }
+
+    /** The nearest box of an owned collider along the segment, or null. */
+    public static Pick pick(Level level, net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 to) {
+        var colliders = COLLIDERS.get(level);
+        if (colliders == null || colliders.isEmpty()) return null;
+        Pick best = null;
+        double nearest = Double.MAX_VALUE;
+        for (var collider : colliders) {
+            var owner = collider.owner();
+            var bounds = collider.wideBounds();
+            if (owner == null || bounds == null || !bounds.contains(from) && bounds.clip(from, to).isEmpty()) continue;
+            var hit = AABB.clip(collider.boxes(), from, to, net.minecraft.core.BlockPos.ZERO);
+            if (hit != null && hit.getLocation().distanceToSqr(from) < nearest) {
+                nearest = hit.getLocation().distanceToSqr(from);
+                best = new Pick(owner, hit);
+            }
+        }
+        return best;
     }
 }

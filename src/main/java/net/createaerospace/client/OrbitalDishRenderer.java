@@ -42,16 +42,49 @@ public final class OrbitalDishRenderer implements BlockEntityRenderer<OrbitalDis
 
     @Override
     public void render(OrbitalDishEntity dish, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        draw(pose, buffers, light, dish.bearing(), dish.elevation());
+    }
+
+    private static void draw(PoseStack pose, MultiBufferSource buffers, int light, float bearing, float elevation) {
         VertexConsumer vertices = buffers.getBuffer(METAL);
         pose.pushPose();
         pose.translate(.5, 0, .5);
         draw(TOWER, vertices, pose.last(), light);
         pose.translate(0, PIVOT, 0);
-        pose.mulPose(Axis.YP.rotationDegrees(-dish.bearing()));
+        pose.mulPose(Axis.YP.rotationDegrees(-bearing));
         draw(GIMBAL, vertices, pose.last(), light);
-        pose.mulPose(Axis.XP.rotationDegrees(dish.elevation()));
+        pose.mulPose(Axis.XP.rotationDegrees(elevation));
         draw(REFLECTOR, vertices, pose.last(), light);
         pose.popPose();
+    }
+
+    /** Draws the dish item as the placed dish, its pedestal block included, shrunk to fit one block. */
+    static void registerItem(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
+        var block = CreateAerospace.DISH.get();
+        var renderer = new net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer(
+                net.minecraft.client.Minecraft.getInstance().getBlockEntityRenderDispatcher(),
+                net.minecraft.client.Minecraft.getInstance().getEntityModels()) {
+            @Override
+            public void renderByItem(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.ItemDisplayContext context,
+                                     PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+                float fit = (float) (1 / Math.max(PIVOT + RADIUS, 2 * RADIUS));
+                pose.pushPose();
+                pose.translate(.5, 0, .5);
+                pose.scale(fit, fit, fit);
+                pose.translate(-.5, 0, -.5);
+                net.minecraft.client.Minecraft.getInstance().getBlockRenderer()
+                        .renderSingleBlock(block.defaultBlockState(), pose, buffers, light, overlay);
+                // Tilted up and turned towards the viewer of the inventory's isometric view.
+                draw(pose, buffers, light, 315, 35);
+                pose.popPose();
+            }
+        };
+        event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return renderer;
+            }
+        }, block.asItem());
     }
 
     @Override

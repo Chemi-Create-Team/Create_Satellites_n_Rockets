@@ -59,6 +59,11 @@ public final class OrbitalDishEntity extends BlockEntity implements WideCollisio
     }
 
     @Override
+    public BlockPos owner() {
+        return worldPosition;
+    }
+
+    @Override
     public AABB wideBounds() {
         return DishGeometry.bounds(worldPosition);
     }
